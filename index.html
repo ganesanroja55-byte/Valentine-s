@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+}
+.typing{
+  font-family:'Great Vibes', cursive;
+  font-size:1.8rem;
+  color:#ffb3c6;
+  min-height:120px;
+  white-space:pre-line;
+}
+
+/* HERO */
+.hero {
+  height: 50vh;
+  background: url('img/bg.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+.hero h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3rem;
+  animation: fadeIn 3s;
+}
+.hero p {
+  margin-top: 15px;
+  font-size: 1.1rem;
+  animation: fadeIn 5s;
+}
+.start-btn {
+  margin-top: 30px;
+  padding: 12px 30px;
+  border: none;
+  background: #ff4d6d;
+  color: #fff;
+  font-size: 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+/* SECTION */
+.section {
+  padding: 45px 20px;
+  text-align: center;
+}
+.section h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+/* LETTER */
+.letter {
+  max-width: 700px;
+  margin: auto;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1.5s;
+}
+.letter.show {
+  opacity: 1;
+  transform: none;
+}
+
+/* GALLERY */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  max-width: 900px;
+  margin: auto;
+}
+.gallery img {
+  width: 100%;
+  border-radius: 15px;
+  transition: .4s;
+}
+.gallery img:hover {
+  transform: scale(1.08);
+}
+
+/* HEART */
+.heart-section {
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.heart {
+  width: 100px;
+  height: 100px;
+  background: red;
+  transform: rotate(45deg);
+  animation: beat 1s infinite;
+}
+
+.heart::before, .heart::after {
+  content: '';
+  width: 100px;
+  height: 100px;
+  background: red;
+  border-radius: 50%;
+  position: absolute;
+}
+.heart::before { top: -50px; left: 0; }
+.heart::after { left: -50px; top: 0; }
+
+/* FINAL */
+.final {
+  background: linear-gradient(#000, #2b000f);
+  padding: 60px 20px;
+}
+.final h2 {
+  font-size: 2.8rem;
+}
+.final p {
+  margin-top: 15px;
+  font-size: 1.2rem;
+}
+
+/* HEART BUBBLES */
+.bubble {
+  position: fixed;
+  bottom: -20px;
+  color: #ff4d6d;
+  font-size: 20px;
+  animation: float 8s linear infinite;
+  pointer-events: none;
+}
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+@keyframes beat {
+  0%,100% { transform: scale(1) rotate(45deg); }
+  50%     { transform: scale(1.2) rotate(45deg); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* LOVE QUESTION */
+
+    .section {
+      padding: 5vh 5vw;
+      text-align: center;
+    }
+
+    h1, h2 {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    /* ─── LOVE QUESTION ─── */
+    #love-question {
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .question-box {
+      width: 100%;
+      max-width: 700px;
+      padding: 30px 20px;
+      background: rgba(255, 77, 109, 0.05);
+      border-radius: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .question-box h2 {
+      font-size: clamp(2.6rem, 8vw, 4.2rem);
+      color: #ff99ac;
+      margin-bottom: 30px;
+      text-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+    }
+
+    #reactionGif {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      margin: 0 auto 40px;
+      display: none;
+      border-radius: 24px;
+      box-shadow: 0 12px 40px rgba(255, 77, 109, 0.5);
+      transition: transform 0.3s;
+    }
+
+    #reactionGif.visible {
+      display: block;
+      transform: scale(1.04);
+    }
+
+    .buttons-row {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 50px;
+      margin-top: 20px;
+      position: relative;
+    }
+
+    .love-btn {
+      padding: 16px 50px;
+      font-size: clamp(1.1rem, 4vw, 1.45rem);
+      font-weight: 600;
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.45);
+      min-width: 160px;
+      touch-action: manipulation;
+    }
+
+    #noBtn {
+      background: linear-gradient(135deg, #555, #777);
+      color: #f0f0f0;
+    }
+
+    #noBtn:hover,
+    #noBtn:active {
+      background: linear-gradient(135deg, #ff3366, #ff6699);
+      color: white;
+      transform: scale(1.1);
+      box-shadow: 0 15px 40px rgba(255, 51, 102, 0.7);
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4d6d, #ff85a2);
+      color: white;
+    }
+
+    #yesBtn:hover,
+    #yesBtn:active {
+      transform: scale(1.12) translateY(-4px);
+      box-shadow: 0 18px 50px rgba(255, 77, 109, 0.8);
+      background: linear-gradient(135deg, #ff3366, #ff6699);
+    }
+
+    /* After YES clicked */
+    #hug-replacement {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      margin: 40px 0;
+      animation: fadeIn 1.3s ease-out;
+    }
+
+    #hug-replacement img {
+      width: 100%;
+      max-width: 380px;
+      border-radius: 28px;
+      box-shadow: 0 15px 60px rgba(255, 77, 109, 0.6);
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+
+    #hug-replacement h2 {
+      font-size: clamp(2.8rem, 9vw, 4.5rem);
+      color: #ff99ac;
+      text-shadow: 0 0 25px #ff4d6d;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(35px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 600px) {
+      .buttons-row {
+        flex-direction: column;
+        gap: 35px;
+      }
+      
+      .love-btn {
+        min-width: 220px;
+        padding: 18px 40px;
+      }
+
+      #noBtn {
+        position: static;
+        transform: none;
+      }
+    }
+
+    /* Heart bubbles */
+    .bubble {
+      position: fixed;
+      bottom: -50px;
+      color: #ff4d6d;
+      font-size: clamp(20px, 5vw, 32px);
+      animation: float 8s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+      100% { transform: translateY(-140vh) rotate(1080deg); opacity: 0; }
+    }
+
+    /* Fireworks */
+    .firework {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: #FFD700;
+      border-radius: 50%;
+      animation: explode 1.2s linear infinite;
+      box-shadow: 0 0 12px 3px #FFD700;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    @keyframes explode {
+      to { transform: scale(10); opacity: 0; }
+    }
+	
+	/*animation zoom*/
+	.start-btn {
+  padding: 16px 40px;
+  font-size: 1.2rem;
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(255, 77, 109, 0.5);
+  transition: all 0.3s ease;
+  animation: heartbeat 1.8s infinite ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.start-btn:hover {
+  transform: scale(1.08) translateY(-3px);
+  box-shadow: 0 15px 40px rgba(255, 77, 109, 0.7);
+  background: #ff3366;
+}
+
+/* Beating animation */
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.08);
+  }
+  40% {
+    transform: scale(1);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  80% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- MUSIC -->
+<audio id="music" src="song.mpeg" loop></audio>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Hi My Love ❤️</h1>
+    <p>This website is only for you <b>Thopayaaa</b>…</p>
+    <button class="start-btn" onclick="startLove()">Click here 💖</button>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="section">
+  <div class="letter" id="letter">
+    <h2>My Heart Speaks 💌</h2>
+    <div id="typingText" class="typing"></div>
+    <br>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section">
+  <h2>Our Memories 📸</h2>
+  <div class="gallery">
+    <img src="gif/pic5.jpeg">
+    <img src="gif/pic2.jpeg">
+    <img src="gif/pic3.jpeg">
+    <img src="gif/pic6.jpeg">
+    <img src="gif/pic1.jpeg">
+    <img src="gif/pic4.jpeg">
+  </div>
+</section>
+
+<!-- HEART -->
+<!--<section class="heart-section">
+  <div class="heart"></div>
+  <p style="margin-top:30px; font-size:1.2rem">
+    Every heartbeat says your name… ❤️
+  </p>
+</section>-->
+
+<!-- LOVE QUESTION SECTION -->
+<section id="love-question" class="section">
+  <div class="question-box">
+    <h2>Do you love me baby? ❤️</h2>
+
+    <img id="reactionGif" src="" alt="reaction" />
+
+    <div class="buttons-row">
+      <button id="noBtn" class="love-btn">NO 😢</button>
+      <button id="yesBtn" class="love-btn">YES ❤️</button>
+    </div>
+  </div>
+
+  <div id="hug-replacement">
+    <img src="gif/hug.gif" alt="Big Hug" />
+    <h2>Yayyy! I knew it da! 🥰💞</h2>
+  </div>
+</section>
+
+<!-- Final message (shown after YES) -->
+<section class="section final" style="display:none; background:linear-gradient(#000,#2b000f); padding: 80px 20px;">
+  <h2 style="font-size: clamp(2.5rem, 8vw, 3.8rem);">Happy Valentine’s Day 💘 Ramesh(Thopaya)</h2>
+  <p style="font-size: 1.3rem; margin-top: 30px; line-height: 1.6;">
+    Forever yours,<br>
+    <strong style="color:#ff99ac; font-size: 1.5em;">Roja ❤️</strong>
+  </p>
+</section>
+
+<script>
+function startLove() {
+  document.getElementById('music').play();
+  document.getElementById('letter').classList.add('show');
+  typeLove();
+}
+
+// Typing effect
+const loveLines = [
+  "Enakku pudichavanae!",
+  "En nenjil theeyai verachavanae!",
+  "Nenjil manjal thechu kolikkaiyil",
+  "Ennai konjam poosuthaayae.",
+  "Un kolusukkum maniyaaga",
+  "Ennai konjam maathuthaayae."
+];
+let lineIndex = 0;
+let charIndex = 0;
+
+function typeLove() {
+  const el = document.getElementById("typingText");
+  if (lineIndex < loveLines.length) {
+    if (charIndex < loveLines[lineIndex].length) {
+      el.innerHTML += loveLines[lineIndex].charAt(charIndex);
+      charIndex++;
+      setTimeout(typeLove, 100);
+    } else {
+      el.innerHTML += "<br>";
+      lineIndex++;
+      charIndex = 0;
+      setTimeout(typeLove, 500);
+    }
+  }
+}
+
+// Heart bubbles
+setInterval(() => {
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  b.innerHTML = '❤️';
+  b.style.left = Math.random() * 100 + 'vw';
+  b.style.fontSize = 15 + Math.random() * 25 + 'px';
+  document.body.appendChild(b);
+  setTimeout(() => b.remove(), 8000);
+}, 400);
+
+// YES / NO logic
+// ──────────────────────────────────────────────
+const yesBtn = document.getElementById("yesBtn");
+const noBtn  = document.getElementById("noBtn");
+const gif    = document.getElementById("reactionGif");
+const questionBox    = document.querySelector(".question-box");
+const hugReplacement = document.getElementById("hug-replacement");
+const finalSection   = document.querySelector(".final");
+
+finalSection.style.display = "none";
+
+// NO button movement (limited on mobile)
+noBtn.addEventListener("mouseover", () => {
+  if (window.innerWidth > 600) {
+    const maxMove = Math.min(window.innerWidth * 0.3, 180);
+    noBtn.style.transform = `translateX(${Math.random() * maxMove - maxMove/2}px) translateY(${Math.random()*30 - 15}px)`;
+  }
+  gif.src = "gif/cry.gif";
+  gif.classList.add("visible");
+});
+
+yesBtn.addEventListener("mouseover", () => {
+  gif.src = "gif/hug.gif";
+  gif.classList.add("visible");
+});
+
+yesBtn.addEventListener("click", () => {
+  questionBox.style.display = "none";
+  hugReplacement.style.display = "flex";
+  finalSection.style.display = "block";
+  
+  startHearts();
+  startFireworks();
+});
+
+// Heart bubbles
+function startHearts() {
+  setInterval(() => {
+    const b = document.createElement("div");
+    b.className = "bubble";
+    b.textContent = "❤️";
+    b.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 9000);
+  }, 400);
+}
+
+// Fireworks
+function startFireworks() {
+  setInterval(() => {
+    const f = document.createElement("div");
+    f.className = "firework";
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.top  = Math.random() * 60 + "vh";
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 1400);
+  }, 220);
+}
+</script>
+</body>
+</html>
